@@ -1,44 +1,43 @@
-<h2><strong>WallJump Unbound</strong></h2>
+# WallJump Unbound
 
-Wall jump, double jump, ledge grab, fence jump & more, on the ground, on moving **Valkyrien Skies** ships and on **Create** contraptions!
+Wall jump, wall cling, ledge grab, double jump, fence jump and more, on the ground, on moving **Valkyrien Skies** ships and on **Create** contraptions. A fork of [Wall-Jump TXF](https://github.com/jahirxtrap/walljump) (by jahirxtrap, originally genandnic's Wall-Jump!), formerly WallJumpVS: cling to a ship's hull and the game follows the ship as it moves and turns; cling too long and you slide down, as on any wall. Forge 1.20.1, both sides. GPL-3.0.
 
-WallJump Unbound is a fork of [Wall-Jump TXF](https://github.com/jahirxtrap/walljump) (by jahirxtrap, originally by genandnic), formerly WallJumpVS. It lets you use every wall-jump move on the hulls of moving [Valkyrien Skies](https://modrinth.com/mod/valkyrien-skies) ships and on Create's moving contraptions. Cling to a ship wall and the game follows the ship as it moves and turns; cling too long and you'll slide down, just like on regular walls.
+## Install
 
-<strong>This mod adds:</strong>
+The jar into `mods` on the server and every client, with [Camafy](https://github.com/Camawama/Camafy) 0.1.95 or later (below 0.2), mandatory. Optional: Valkyrien Skies 2.4.11 or later (ship walls), Create 6.0 or later (contraption walls). Config: `config/walljumpunbound.toml`; options marked `[server]` in the file are sent from the server to its players.
 
-<strong>Wall Cling:</strong> Jump towards a wall and hold the wall jump key (LSHIFT)
+## Features
 
-<strong>Wall Jump:</strong> While wall clinging, keep holding W and let go of LSHIFT to wall jump
+### The moves
+- **Wall cling**: jump towards a wall and hold the wall jump key (left shift by default; `key.walljumpunbound.*` in the controls). The grip holds still for a moment, then slides (`wallSlideDelay`, `stopWallSlideDelay`); sliding scrapes the block (`playSlideSound`), and catching a wall after a long fall costs a share of the fall damage (`clingFallDamage`, `clingFallDamageFraction`, `clingFallDamageMinDistance`).
+- **Wall jump**: while clinging, keep holding W and let go of the key (`wallJumpEnabled`, `wallJumpHeight`, `maxWallJumps`, `exhaustionWallJump`). The wall just jumped from can't be caught again until you have fallen a block below the jump (`allowReClinging`, off), unless the boots carry **Re-cling**.
+- **Ledge grab**: grab the top of a wall within arm's reach and hang there; a ledge hold never slides, and turning more than 90 degrees away lets go (`ledgeGrab`, `exhaustionLedgeGrab`).
+- **Double jump**: an optional mid-air jump (`doubleJumpEnabled`, off; or the Double Jump enchantment).
+- **Speed boost** while sprinting or flying with elytra (`sprintSpeedBoost`, `elytraSpeedBoost`, `speedBoostMultiplier`); **step assist** walks up steps even while airborne and jumps over fences (`stepAssist`; never while gliding).
 
-<strong>Ledge Grab:</strong> Grab the top of a wall within arm's reach and hang there; a ledge hold never slides, and turning more than 90 degrees away lets go (`ledgeGrab`, server)
+### Enchantments
+Wall Jump, Double Jump and Speed Boost, gated together by `enableEnchantments` (off: they stand in for moves a server can give everyone); **Re-cling** I to III for boots, on by its own switch (`reClingEnchantment`, `maxReClingLevel`): each level allows one more cling on the wall just jumped from before you touch the ground.
 
-<strong>Double Jump:</strong> Optional mid-air jump (`doubleJumpEnabled`, off by default; or the Double Jump enchantment)
+### Ships and contraptions
+Every move works on Valkyrien Skies hulls, moving and turning, found by the face touched (`valkyrienSkies`: `enableVSCompat`, `stickToMovingShips`, `shipWallDetectionRange`, `debugShipCling`). With Create you cling to and wall jump off a moving contraption (a bearing's arm, a gantry, a train), which carries you and turns your view with it (`create`: `enableCreateCompat`, `contraptionWallDetectionRange`, `stickToMovingContraptions`).
 
-<strong>Speed Boost:</strong> Boosts your speed while sprinting or flying with elytras
+### Any gravity
+Under Gravity Unbound's fields, in VS Genesis' space and on Ad Astra's planets, through Camafy's gravity: in zero gravity a cling never slides and a wall jump pushes off along the wall's normal; on the Moon you slide a sixth as fast; ledge grabs and the crouch pose follow the body's frame.
 
-<strong>Steep Assist:</strong> Walk up steps even while airborne, also jump over fences
+### Block list
+Blacklist or whitelist blocks by id, `#tag`, `*wildcard` or `/regex/` (`blockList`, `blockListMode`).
 
-<strong>Enchantments:</strong> Wall Jump, Double Jump and Speed Boost, each switchable (`enableEnchantments`, off by default, gates those three), and Re-cling (I to III: catch the wall you just jumped off again, once per level, before you land), on by default with its own switch (`reClingEnchantment`)
+### Servers and minigames
+A host can switch the moves off for a player, or only the double jump, or grant double jumps to a player without the enchantment, through Camafy's match policies (`walljumpunbound:wall_jump`, `walljumpunbound:double_jump`, `walljumpunbound:double_jumps`; Game Start's `wall_jump` and `double_jump` rules). The client makes the moves from the rules the server sends it, and the server checks the moves' messages: a refused player's wall jump resets no fall, a re-cling past the boots' count is not honoured.
 
-<strong>Valkyrien Skies support:</strong> All of the above works on VS ship walls, including moving and rotating ships
+## Configuration
 
-<strong>Create support:</strong> Cling to and wall jump off a moving contraption (a bearing's arm, a train); it carries you and turns your view with it (`[create]` section)
+`config/walljumpunbound.toml`: `wallJump`, `movement`, `enchantments`, `blockList`, `valkyrienSkies`, `create`, `meta` (`configVersion`: a file still holding an old default is moved to the new one; a value you changed is kept). Also: `onFallWallCling` and `onFallDoubleJump` (server: whether a wall is caught, or a mid-air jump allowed, while falling faster than 0.8 blocks a tick), `minFallDistance` (server: falls up to this many blocks do no damage), and the client's `wallClingPose` (the climbing pose on clinging players and the first-person hands), `autoRotation` (snap the view to face away from the wall), `playFallingSound`. Every option is explained beside its value.
 
-<strong>Any gravity:</strong> Works under Gravity Unbound's fields, in VS Genesis' space and on Ad Astra's planets: in zero gravity a cling never slides and a wall jump pushes off along the wall's normal; on the Moon you slide a sixth as fast
+## Building
 
-<strong>Wall slide sounds and cling fall damage:</strong> sliding scrapes the block you are on, and catching a wall after a long fall costs a share of the fall damage (configurable)
+Java 17, Forge 1.20.1, Gradle 8.9: `./gradlew build` from this folder after Camafy's `./gradlew publishToMavenLocal` (the project is `forge/`; the `common` and `fabric` folders are the abandoned multi-loader layout); the jar lands in `forge/build/libs`. `CHANGELOG.md` is the history, `AUDIT.md` the code audit the 1.1.0 fixes answered, `UPSTREAM_README.md` the original mod's.
 
-<strong>Block list:</strong> blacklist or whitelist blocks by id, <code>#tag</code>, <code>*wildcard</code> or <code>/regex/</code>
+## Credits and licence
 
-<strong>Servers and minigames:</strong> a host can switch the moves off for a player, or only the double jump, or grant double jumps to a player who lacks the enchantment (through Camafy's match policies: <code>walljumpunbound:wall_jump</code>, <code>walljumpunbound:double_jump</code>, <code>walljumpunbound:double_jumps</code>; Game Start's <code>wall_jump</code> and <code>double_jump</code> rules use them). The server checks the moves' messages.
-
-Every option is explained right next to its value in <code>config/walljumpunbound.toml</code>; options marked <code>[server]</code> are sent from the server to its players.
-
-<strong>Requirements:</strong>
-
-- Minecraft 1.20.1 with Forge 47.4 or newer, on the server and every client
-- <a href="https://www.curseforge.com/minecraft/mc-mods/camafy" target="_blank">Camafy</a> 0.1.95 or newer <strong>(Required)</strong>
-- <a href="https://modrinth.com/mod/valkyrien-skies" target="_blank">Valkyrien Skies</a> <strong>(Optional)</strong>: needed only for ship wall jumping; the mod works fine without it
-- <a href="https://www.curseforge.com/minecraft/mc-mods/create" target="_blank">Create</a> 6.0 <strong>(Optional)</strong>: contraption wall jumping
-
-<strong>Credits:</strong> genandnic (original Wall-Jump!), jahirxtrap (Wall-Jump TXF)
+genandnic (Wall-Jump!), jahirxtrap (Wall-Jump TXF); the fork, the ship and contraption support by Cama. GPL-3.0 (`LICENSE`).
