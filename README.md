@@ -16,7 +16,7 @@ The jar into `mods` on the server and every client, with [Camafy](https://github
 - **Speed boost** while sprinting or flying with elytra (`sprintSpeedBoost`, `elytraSpeedBoost`, `speedBoostMultiplier`); **step assist** walks up steps even while airborne and jumps over fences (`stepAssist`; never while gliding).
 
 ### Enchantments
-Wall Jump, Double Jump and Speed Boost, gated together by `enableEnchantments` (off: they stand in for moves a server can give everyone); **Re-cling** I to III for boots, on by its own switch (`reClingEnchantment`, `maxReClingLevel`): each level allows one more cling on the wall just jumped from before you touch the ground.
+Wall Jump, Double Jump (one extra mid-air jump per level, up to II) and Speed Boost, each with its own switch (`wallJumpEnchantment`, `doubleJumpEnchantment`, `speedBoostEnchantment`) and gated together by `enableEnchantments` (off by default: they stand in for moves a server can give everyone); **Re-cling** I to III for boots, on by its own switch (`reClingEnchantment`, `maxReClingLevel`): each level allows one more cling on the wall just jumped from before you touch the ground.
 
 ### Ships and contraptions
 Every move works on Valkyrien Skies hulls, moving and turning, found by the face touched (`valkyrienSkies`: `enableVSCompat`, `stickToMovingShips`, `shipWallDetectionRange`, `debugShipCling`). With Create you cling to and wall jump off a moving contraption (a bearing's arm, a gantry, a train), which carries you and turns your view with it (`create`: `enableCreateCompat`, `contraptionWallDetectionRange`, `stickToMovingContraptions`).
