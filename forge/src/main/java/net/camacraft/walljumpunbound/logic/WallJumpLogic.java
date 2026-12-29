@@ -966,8 +966,8 @@ public class WallJumpLogic {
         // axis. Built for world up alone, the slice was thin along world Y: under
         // gravity plating pulling east (up = west) a wall above or below the player
         // in world terms stood further off than the probe reached, so it never
-        // found a ledge there and the grab fell back to a plain cling ("I could
-        // only ledge grab certain sides (North and South)"); along the frame's up
+        // found a ledge there and the grab fell back to a plain cling, so only
+        // some sides could be grabbed; along the frame's up
         // it was the footprint's whole width, which blurred the ledge's height.
         // Exact for an axis-aligned frame, the box around the slice otherwise.
         double ex = extent(up.x, half, thick), ey = extent(up.y, half, thick), ez = extent(up.z, half, thick);

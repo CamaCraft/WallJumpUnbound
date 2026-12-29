@@ -39,9 +39,9 @@ public abstract class PlayerMixin implements WallClingPosture {
      * mod turns with the player's frame. It used to be a box built upright in
      * the world, which under Gravity Unbound's plating or a core is not the
      * player's body at all: it stood the player up or left them crouched by
-     * whatever was beside them in world terms, and the two sides did not agree
-     * ("the crouching activates every second I'm clung to the wall for a split
-     * second" in a gravity field, the hitbox changing with it).
+     * whatever was beside them in world terms, and the two sides did not agree:
+     * in a gravity field a clinging player crouched for a moment every second,
+     * and the hitbox changed with it.
      */
     @Inject(method = "updatePlayerPose", at = @At("TAIL"))
     private void walljumpunbound$standWhileClinging(CallbackInfo ci) {

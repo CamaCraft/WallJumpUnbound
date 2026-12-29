@@ -292,7 +292,8 @@ public final class ModConfig {
                     .defineInRange("sprintSpeedBoost", 0.0, 0.0, 5.0);
             elytraSpeedBoost = b.comment("[server] Extra speed while holding sprint on an elytra, on top of the Speed Boost enchantment. 0 is off.")
                     .defineInRange("elytraSpeedBoost", 0.0, 0.0, 5.0);
-            stepAssist = b.comment("[server] Walk up single-block steps without jumping, even mid-air, and hop over fences.")
+            stepAssist = b.comment("[server] Step onto a ledge in mid-air, near the top of a jump. This also gets a player over fences.",
+                    "It changes nothing while walking.")
                     .define("stepAssist", true);
             b.pop();
 
